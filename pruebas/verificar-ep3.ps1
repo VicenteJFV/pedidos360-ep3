@@ -29,7 +29,7 @@
 
 .EJEMPLO
     $t = .\obtener-token.ps1 -Cuenta "Admin@luissantacruz2026.onmicrosoft.com"
-    .\verificar-ep3.ps1 -BaseUrl "https://xpglku1pj5.execute-api.us-east-1.amazonaws.com/Desarrollo" -Token (Get-Clipboard)
+    .\verificar-ep3.ps1 -BaseUrl "https://y3b1571tze.execute-api.us-east-1.amazonaws.com/Desarrollo" -Token (Get-Clipboard)
 #>
 [CmdletBinding()]
 param(

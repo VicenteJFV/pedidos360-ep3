@@ -11,7 +11,7 @@
 //
 // redirectUri tiene que estar registrada, EXACTAMENTE asi y con la barra
 // final, en la app de Entra ID del frontend (plataforma SPA).
-const gateway = 'https://xpglku1pj5.execute-api.us-east-1.amazonaws.com/Desarrollo';
+const gateway = 'https://y3b1571tze.execute-api.us-east-1.amazonaws.com/Desarrollo';
 
 export const environment = {
   production: true,

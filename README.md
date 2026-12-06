@@ -187,7 +187,7 @@ El BFF y el frontend Angular viven en repositorios aparte. El punto de contacto 
 
 | Componente | Dirección | Expuesto |
 | :--- | :--- | :--- |
-| AWS API Gateway | `https://xpglku1pj5.execute-api.us-east-1.amazonaws.com/Desarrollo` | público — único punto de entrada |
+| AWS API Gateway | `https://y3b1571tze.execute-api.us-east-1.amazonaws.com/Desarrollo` | público — único punto de entrada |
 | BFF | `http://<IP_EC2>:8080` | solo para el API Gateway |
 | `ms-pedidos360-orders` | `http://127.0.0.1:8081` | solo loopback |
 | `ms-pedidos360-catalog` | `http://127.0.0.1:8082` | solo loopback |
@@ -334,9 +334,9 @@ cd C:\dev\pedidos360-ep2\aws ; .\07-desplegar-ep2.ps1
 
 | Servicio | En la EC2 | Acceso |
 | :--- | :--- | :--- |
-| Frontend Angular (nginx) | `:80` | **https://xpglku1pj5.execute-api.us-east-1.amazonaws.com/Desarrollo/app/** |
+| Frontend Angular (nginx) | `:80` | **https://y3b1571tze.execute-api.us-east-1.amazonaws.com/Desarrollo/app/** |
 | BFF | `:8080` | por el API Gateway, rutas `/api/...` con JWT |
-| RabbitMQ Management | `:15672` y `:15673` | **http://32.194.66.142:15672**, con login |
+| RabbitMQ Management | `:15672` y `:15673` | **http://52.207.152.154:15672**, con login |
 | API administradora (`rabbitadmin`) | `127.0.0.1` | por el API Gateway en `/api/rabbitmq/...`, con JWT y **solo rol Admin** (lo reenvía el BFF) |
 | `orders`, `catalog`, `notify` | `127.0.0.1` | solo a través del BFF |
 | Logs y terminal de la EC2 | — | **Session Manager** desde la consola de AWS, comando `logs-demo` |
@@ -355,7 +355,7 @@ cd C:\dev\pedidos360-ep2\aws ; .\07-desplegar-ep2.ps1
 
 Verificado: los seis servicios responden; los contenedores vuelven solos cuando el lab reinicia la EC2; desde fuera, el frontend carga por HTTPS, la API sin token da 401 (con su cabecera CORS), Management pide login y `rabbitadmin` no es alcanzable.
 
-**Pendiente fuera del código:** registrar `https://xpglku1pj5.execute-api.us-east-1.amazonaws.com/Desarrollo/app/` como dirección de retorno (plataforma SPA) en la app de Entra ID del frontend. Hasta entonces el login funciona desde `localhost:4200`, pero no desde el frontend desplegado.
+**Pendiente fuera del código:** registrar `https://y3b1571tze.execute-api.us-east-1.amazonaws.com/Desarrollo/app/` como dirección de retorno (plataforma SPA) en la app de Entra ID del frontend. Hasta entonces el login funciona desde `localhost:4200`, pero no desde el frontend desplegado.
 
 ## API del microservicio administrador
 
@@ -421,13 +421,13 @@ aws rds start-db-instance --db-instance-identifier pedidos360-oracle --region us
 **3. Arrancar la instancia** (~1 min; systemd levanta los tres servicios solo):
 
 ```powershell
-aws ec2 start-instances --instance-ids i-0598cbdf24a3ab50e --region us-east-1
+aws ec2 start-instances --instance-ids i-0df1fc6f769f82082 --region us-east-1
 ```
 
 **4. Verificar** que los tres respondan:
 
 ```powershell
-ssh -i C:\dev\pedidos360\aws\pedidos360-key.pem ec2-user@32.194.66.142 "systemctl is-active ms-catalog ms-orders bff"
+ssh -i C:\dev\pedidos360\aws\pedidos360-key.pem ec2-user@52.207.152.154 "systemctl is-active ms-catalog ms-orders bff"
 ```
 
 Tres veces `active` y está listo.
@@ -456,8 +456,8 @@ RDS tampoco permite tenerla detenida más de 7 días: pasado ese plazo AWS la en
 
 | | |
 | :--- | :--- |
-| URL pública | `https://xpglku1pj5.execute-api.us-east-1.amazonaws.com/Desarrollo` |
-| Instancia EC2 | `i-0598cbdf24a3ab50e` — IP elástica `32.194.66.142`, **no cambia** |
+| URL pública | `https://y3b1571tze.execute-api.us-east-1.amazonaws.com/Desarrollo` |
+| Instancia EC2 | `i-0df1fc6f769f82082` — IP elástica `52.207.152.154`, **no cambia** |
 | Base de datos | `pedidos360-oracle`, SID `PEDIDOS`, sin acceso público |
 | Región | `us-east-1` |
 
@@ -663,7 +663,7 @@ Al final imprime la **URL de invocación**, que es lo único que tu compañero n
 
 ### En las sesiones siguientes
 
-**No hace falta.** La instancia tiene una IP elástica (`32.194.66.142`), así que conserva su dirección entre sesiones del lab y el API Gateway nunca se toca.
+**No hace falta.** La instancia tiene una IP elástica (`52.207.152.154`), así que conserva su dirección entre sesiones del lab y el API Gateway nunca se toca.
 
 Si alguna vez se pierde la IP elástica, un solo comando reapunta las 14 integraciones:
 

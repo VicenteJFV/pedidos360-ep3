@@ -29,7 +29,7 @@
 [CmdletBinding()]
 param(
     [switch]$Logs,
-    [string]$Ip = "32.194.66.142",
+    [string]$Ip = "52.207.152.154",
     [string]$Llave = ""
 )
 

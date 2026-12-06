@@ -17,9 +17,9 @@ Diez minutos, en el orden de la sección 10.1 de la guía de EP3. Todo corre en 
    sudo grep -E 'KAFKAUI_PASS|RABBITMQ_PASS' /opt/pedidos360-ep2/despliegue/.env
    ```
 5. **Pestañas del navegador:**
-   - Aplicación: `https://xpglku1pj5.execute-api.us-east-1.amazonaws.com/Desarrollo/app/` (sesión de Admin), en **dos pestañas**: una en **Catálogo / Panel Admin** y otra en **Kafka**.
-   - Kafka UI: `http://32.194.66.142:8090`
-   - RabbitMQ Management: `http://32.194.66.142:15672`
+   - Aplicación: `https://y3b1571tze.execute-api.us-east-1.amazonaws.com/Desarrollo/app/` (sesión de Admin), en **dos pestañas**: una en **Catálogo / Panel Admin** y otra en **Kafka**.
+   - Kafka UI: `http://52.207.152.154:8090`
+   - RabbitMQ Management: `http://52.207.152.154:15672`
 6. **Postman:** colección *Pedidos360 EP3 - Kafka* con el environment *Pedidos360 EP3 - EC2* y un token de Admin recién obtenido (dura una hora):
    ```powershell
    cd C:\dev\pedidos360-ep3\pruebas ; .\obtener-token.ps1 -Cuenta "Admin@luissantacruz2026.onmicrosoft.com"
